@@ -1,0 +1,56 @@
+name: Build
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  PICO_SDK_VERSION: 2.3.1
+
+jobs:
+  build:
+    name: Build (${{ matrix.board }})
+    runs-on: ubuntu-24.04
+    strategy:
+      fail-fast: false
+      matrix:
+        board: [rp2350, rp2040]
+
+    steps:
+      - name: Check out
+        uses: actions/checkout@v7
+
+      - name: Install toolchain
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends \
+            cmake ninja-build gcc g++ python3 \
+            gcc-arm-none-eabi libnewlib-arm-none-eabi libstdc++-arm-none-eabi-newlib
+
+      - name: Check out Pico SDK ${{ env.PICO_SDK_VERSION }}
+        run: |
+          git clone --depth 1 -b "$PICO_SDK_VERSION" https://github.com/raspberrypi/pico-sdk.git "$RUNNER_TEMP/pico-sdk"
+          # TinyUSB for USB serial; mbedtls for building picotool
+          git -C "$RUNNER_TEMP/pico-sdk" submodule update --init --depth 1 lib/tinyusb lib/mbedtls
+          echo "PICO_SDK_PATH=$RUNNER_TEMP/pico-sdk" >> "$GITHUB_ENV"
+
+      - name: Build firmware
+        run: |
+          cmake -S . -B build -G Ninja -DPICO_BOARD=waveshare_${{ matrix.board }}_geek
+          cmake --build build
+
+      - name: Run host tests
+        # The tests run on the host and do not depend on the board, so run them once
+        if: matrix.board == 'rp2350'
+        run: tests/run_tests.sh
+
+      - name: Upload firmware
+        uses: actions/upload-artifact@v7
+        with:
+          name: geek_i2c_sniffer-${{ matrix.board }}-geek
+          path: build/geek_i2c_sniffer.uf2
+          if-no-files-found: error
