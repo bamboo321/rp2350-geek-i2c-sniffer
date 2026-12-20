@@ -1,5 +1,10 @@
 # RP2350-GEEK I2C スニファー
 
+[![最新のリリース](https://img.shields.io/github/v/release/bamboo321/rp2350-geek-i2c-sniffer)](https://github.com/bamboo321/rp2350-geek-i2c-sniffer/releases/latest)
+[![ライセンス: MIT](https://img.shields.io/github/license/bamboo321/rp2350-geek-i2c-sniffer)](LICENSE)
+![対応チップ: RP2350 / RP2040](https://img.shields.io/badge/platform-RP2350%20%7C%20RP2040-blue)
+![Pico SDK 2.3.1](https://img.shields.io/badge/Pico%20SDK-2.3.1-green)
+
 [English](README.md) | 日本語
 
 I2C バスにつなぎ、自分からは信号を出さずに通信を読み取ります。読み取った内容は GEEK の液晶と USB シリアルに出します。
