@@ -1,0 +1,24 @@
+; SCL の周期を測る(立ち上がりから次の立ち上がりまで)
+;
+;   IN base = SCL, JMP pin = SCL
+;   1 回のループは High 側も Low 側も 2 サイクルで、x を 1 減らす。
+;   push する値 n はループ回数で、周期 ≒ 2n + 4 サイクル。
+;   FIFO があふれたら捨てる(noblock)。CPU は最小値だけを使う。
+
+.program scl_period
+
+    wait 0 pin 0
+    wait 1 pin 0            ; 最初の立ち上がり
+restart:
+    mov x, ~null
+high:
+    jmp x-- high_chk
+high_chk:
+    jmp pin high            ; まだ High
+low:
+    jmp pin rise
+    jmp x-- low
+rise:
+    mov isr, ~x             ; ループ回数
+    push noblock
+    jmp restart

@@ -1,0 +1,62 @@
+; I2C バススニファー(受動・出力なし)
+;
+; ピン割り当て
+;   IN base  = SDA
+;   IN base+1 = SCL   (SCL は SDA の次の GPIO であること)
+;   JMP pin  = SDA
+;
+; シフト設定
+;   ISR: 左シフト、オートプッシュ 9 ビット
+;        -> データワード = (byte << 1) | nack   (0x000〜0x1FF)
+;   OSR: SCL を読むための作業用(右シフト、オートプルなし)
+;
+; 条件ワード(手動 push)
+;   START (Sr を含む) = 0xFFFFFFFF
+;   STOP              = 0xFFFFFFFE
+;
+; 動き
+;   SCL の立ち上がりごとに SDA を 1 ビット取り込む。
+;   SCL が High の間に SDA が変化したら START/STOP。そのときは ISR を
+;   上書きするので、直前に取り込んだビットは捨てられる。
+;   SDA の変化を見つけたら SCL をもう一度読み、すでに Low なら
+;   (ホールド時間 0 のデータ変化など)条件とはみなさない。
+;   起動は entry から(pio_sm_init に offset + i2c_sniff_offset_entry を渡す)。
+
+.program i2c_sniff
+
+bit_start:
+    wait 0 pin 1            ; SCL が Low になるのを待つ
+    wait 1 pin 1            ; SCL の立ち上がり
+    in pins, 1              ; SDA を取り込む(9 ビットで自動 push)
+    jmp pin sda_high
+sda_low:                    ; SCL=High, SDA=Low
+    jmp pin sda_rose        ; SDA が上がった -> STOP の候補
+    mov osr, pins
+    out null, 1
+    out x, 1                ; x = SCL
+    jmp !x bit_start        ; SCL が下がった -> 次のビット
+    jmp sda_low
+sda_rose:
+    mov osr, pins
+    out null, 1
+    out x, 1
+    jmp !x bit_start        ; SCL はもう Low: ただのデータ変化
+    mov isr, ~null
+    in null, 1
+    push block              ; STOP = 0xFFFFFFFE
+sda_high:                   ; SCL=High, SDA=High
+    jmp pin sda_high_scl    ; SDA は High のまま -> SCL を確認
+    mov osr, pins           ; SDA が下がった -> START の候補
+    out null, 1
+    out x, 1
+    jmp !x bit_start        ; SCL はもう Low: ただのデータ変化
+    mov isr, ~null
+    push block              ; START = 0xFFFFFFFF
+    jmp sda_low
+public entry:               ; 起動時はここから(アイドルのバスで最初の START を拾うため)
+sda_high_scl:
+    mov osr, pins
+    out null, 1
+    out x, 1
+    jmp !x bit_start
+    jmp sda_high

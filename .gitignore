@@ -1,0 +1,14 @@
+# CMake build output (firmware, pioasm, host tests)
+build/
+build-*/
+
+# Python
+__pycache__/
+*.pyc
+
+# Editors and OS
+.vscode/
+.idea/
+*.swp
+*~
+.DS_Store
