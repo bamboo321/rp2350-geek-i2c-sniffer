@@ -236,3 +236,5 @@ tests/run_tests.sh
 This project is licensed under the [MIT License](LICENSE).
 
 The bundled fonts are derived from Adwaita Sans and Adwaita Mono and are licensed under the SIL Open Font License 1.1 (`fonts/OFL.txt`).
+
+The firmware binaries also contain the Pico SDK, TinyUSB and the newlib C library. Their copyright notices and licenses are in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).

@@ -205,3 +205,5 @@ tests/run_tests.sh
 [MIT License](LICENSE) です。
 
 フォントは Adwaita Sans / Adwaita Mono から作ったもので、SIL Open Font License 1.1(`fonts/OFL.txt`)に従います。
+
+ファームウェアのバイナリには、Pico SDK、TinyUSB、C ライブラリの newlib も入っています。それぞれの著作権表示とライセンスは [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) にまとめています。
