@@ -1,5 +1,10 @@
 # RP2350-GEEK I2C Sniffer
 
+[![Release](https://img.shields.io/github/v/release/bamboo321/rp2350-geek-i2c-sniffer)](https://github.com/bamboo321/rp2350-geek-i2c-sniffer/releases/latest)
+[![License: MIT](https://img.shields.io/github/license/bamboo321/rp2350-geek-i2c-sniffer)](LICENSE)
+![Platform: RP2350 | RP2040](https://img.shields.io/badge/platform-RP2350%20%7C%20RP2040-blue)
+![Pico SDK 2.3.1](https://img.shields.io/badge/Pico%20SDK-2.3.1-green)
+
 English | [日本語](README.ja.md)
 
 Passive I2C bus sniffer firmware for the Waveshare **RP2350-GEEK**. It listens to SDA and SCL without ever driving the bus, and shows the decoded traffic on the GEEK's built-in LCD and over USB serial.
