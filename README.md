@@ -47,6 +47,8 @@ The assignments below come from the Waveshare schematics. The RP2350-GEEK and th
 
 ## Building
 
+Prebuilt `.uf2` files for both boards are on the [Releases page](https://github.com/bamboo321/rp2350-geek-i2c-sniffer/releases/latest). If you only want to use the sniffer, download the file for your board and go straight to [Flashing](#flashing).
+
 ### Prerequisites
 
 - [Raspberry Pi Pico SDK](https://github.com/raspberrypi/pico-sdk), in a version that includes the `waveshare_rp2350_geek` board definition (tested with 2.3.1)
@@ -81,7 +83,7 @@ If your toolchain lives in a toolbx or distrobox container, run the same command
 
 Use either method:
 
-- **Hold the BOOTSEL button** while plugging the GEEK into USB, then copy `build/geek_i2c_sniffer.uf2` to the drive that appears (`RP2350`, or `RPI-RP2` on the RP2040).
+- **Hold the BOOTSEL button** while plugging the GEEK into USB, then copy `build/geek_i2c_sniffer.uf2` (or the file downloaded from Releases) to the drive that appears (`RP2350`, or `RPI-RP2` on the RP2040).
 - Once the firmware is running, you can also flash without touching the button:
 
   ```bash

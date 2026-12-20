@@ -35,6 +35,8 @@ Waveshare の回路図で確認した割り当てです。RP2350-GEEK と RP2040
 
 ## ビルドと書き込み
 
+両方のボード用のビルド済みの `.uf2` を、[リリースページ](https://github.com/bamboo321/rp2350-geek-i2c-sniffer/releases/latest)に置いています。使うだけなら、ボードに合うファイルをダウンロードし、下の「書き込みは次のどちらかで行います」の手順に進んでください。
+
 必要なもの:
 
 - [Raspberry Pi Pico SDK](https://github.com/raspberrypi/pico-sdk)。`waveshare_rp2350_geek` のボード定義が入った版(2.3.1 で確認済み)
@@ -55,7 +57,7 @@ cmake --build build
 
 書き込みは次のどちらかで行います。
 
-- **BOOTSEL ボタンを押しながら** GEEK を USB に挿し、現れた `RP2350` ドライブ(RP2040 では `RPI-RP2`)に `build/geek_i2c_sniffer.uf2` をコピーする
+- **BOOTSEL ボタンを押しながら** GEEK を USB に挿し、現れた `RP2350` ドライブ(RP2040 では `RPI-RP2`)に `build/geek_i2c_sniffer.uf2`(またはリリースページからダウンロードしたファイル)をコピーする
 - 2 回目以降は、動いたまま `picotool load -x -f build/geek_i2c_sniffer.uf2` でも書き込める。BOOTSEL モードへの切り替えが picotool の待ち時間に間に合わず「no accessible RP-series devices」と出ることがある。そのときは、もう BOOTSEL モードに入っているので、`-f` を外してもう一度実行すればよい
 
 ビルドのオプション:
