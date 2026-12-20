@@ -1,5 +1,6 @@
 # RP2350-GEEK I2C Sniffer
 
+[![Build](https://github.com/bamboo321/rp2350-geek-i2c-sniffer/actions/workflows/build.yml/badge.svg?branch=main)](https://github.com/bamboo321/rp2350-geek-i2c-sniffer/actions/workflows/build.yml)
 [![Release](https://img.shields.io/github/v/release/bamboo321/rp2350-geek-i2c-sniffer)](https://github.com/bamboo321/rp2350-geek-i2c-sniffer/releases/latest)
 [![License: MIT](https://img.shields.io/github/license/bamboo321/rp2350-geek-i2c-sniffer)](LICENSE)
 ![Platform: RP2350 | RP2040](https://img.shields.io/badge/platform-RP2350%20%7C%20RP2040-blue)
